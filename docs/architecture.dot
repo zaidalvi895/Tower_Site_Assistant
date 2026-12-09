@@ -1,0 +1,53 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, pad=0.3, nodesep=0.35, ranksep=0.55, bgcolor="white",
+         label="Tower Site Assistant - architecture (all data fictional, read-only)", labelloc=t, fontsize=16];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#4a5568", fillcolor="#f7fafc"];
+  edge  [fontname="Helvetica", fontsize=9, color="#4a5568"];
+
+  user [label="Field engineer\n(Streamlit UI: question,\nsite ID, panel image)", fillcolor="#ebf8ff", color="#2b6cb0"];
+
+  subgraph cluster_agent {
+    label="LangChain agent  (create_agent, LangGraph runtime)"; style="rounded,dashed"; color="#9E1B32"; fontcolor="#9E1B32";
+    pre   [label="Input screening\n(emergency / prohibited\nrequest detection)", fillcolor="#fff5f5"];
+    llm   [label="Gemini (gemini-flash-latest)\nor offline rule planner\n+ system prompt", fillcolor="#fefcbf", color="#b7791f"];
+    lim   [label="Execution bounds\nModelCallLimit=6\nToolCallLimit=10\nrecursion_limit=16", fillcolor="#fff5f5"];
+    post  [label="Output guardrails\ncitation verification\nunsafe / claimed-action\nfilter", fillcolor="#fff5f5"];
+  }
+
+  subgraph cluster_tools {
+    label="Read-only tools (validated IDs, allow-listed files, traced)"; style="rounded"; color="#2f855a"; fontcolor="#2f855a";
+    t_kb  [label="search_knowledge"];
+    t_img [label="analyze_panel_image"];
+    t_cat [label="search_artifact_catalogue"];
+    t_dia [label="get_reference_diagram"];
+    t_site[label="lookup_site"];
+    t_inc [label="search_incident_history"];
+  }
+
+  subgraph cluster_ret {
+    label="Advanced retrieval"; style="rounded"; color="#6b46c1"; fontcolor="#6b46c1";
+    qt  [label="Query analysis &\ntransformation\n(IDs + intent variants)"];
+    mf  [label="Metadata filter\n(model / code / source)"];
+    hy  [label="Hybrid search\nBM25 + dense (RRF)"];
+    rr  [label="Rerank\ncross-encoder"];
+    qt -> mf -> hy -> rr;
+  }
+
+  kb   [label="knowledge_base/*.txt\nEM / TG / SOP\n-> 53 chunks\n(section_id, source,\nchunk_id, revision)", shape=folder, fillcolor="#faf5ff"];
+  emb  [label="Embeddings\nfastembed bge-small\n(Gemini / local LSA\nfallbacks)", shape=cylinder, fillcolor="#faf5ff"];
+  ocr  [label="Tesseract OCR\n(+ whitelist warning line,\namber colour detection,\noptional Gemini vision)", fillcolor="#f0fff4"];
+  imgs [label="images/panels (field obs.)\nimages/diagrams (reference)\n+ artifact_catalogue.json", shape=folder, fillcolor="#f0fff4"];
+  csv  [label="site_register.csv\nincident_history.csv\n(historical, not live)", shape=folder, fillcolor="#f0fff4"];
+
+  out  [label="Answer + citations\n(section, chunk, incident,\nimage IDs)\n\nTool trace, evidence and\nchecks shown separately", fillcolor="#ebf8ff", color="#2b6cb0"];
+  ev   [label="Evaluation harness\n12 acceptance + 6 unseen\nP@K / R@K / MRR\nbasic vs advanced", shape=note, fillcolor="#fffaf0"];
+
+  user -> pre -> llm;
+  llm -> lim [style=dotted, arrowhead=none];
+  llm -> t_kb; llm -> t_img; llm -> t_cat; llm -> t_dia; llm -> t_site; llm -> t_inc;
+  t_kb -> qt; rr -> kb [dir=back, label="chunks"]; hy -> emb [style=dashed];
+  t_img -> ocr -> imgs; t_dia -> ocr; t_cat -> imgs;
+  t_site -> csv; t_inc -> csv;
+  llm -> post -> out -> user;
+  ev -> llm [style=dashed, label="run_query()"];
+}

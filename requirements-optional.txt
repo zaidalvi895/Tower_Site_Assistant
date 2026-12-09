@@ -1,0 +1,4 @@
+# Optional extras: MCP server and notebook
+mcp>=1.10
+jupyter
+nbconvert

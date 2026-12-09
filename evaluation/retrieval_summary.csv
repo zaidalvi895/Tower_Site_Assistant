@@ -1,0 +1,9 @@
+subset,K,system,n_questions,mean_P@K_min,mean_R@K_min,mean_RR_min,mean_P@K_ext,mean_R@K_ext,mean_RR_ext
+primary,3,basic,7,0.381,0.619,0.595,0.476,0.417,0.69
+primary,3,advanced,7,0.333,0.69,0.857,0.571,0.536,1.0
+primary,5,basic,7,0.286,0.833,0.631,0.371,0.583,0.726
+primary,5,advanced,7,0.257,0.786,0.893,0.457,0.726,1.0
+all,3,basic,17,0.333,0.559,0.627,0.372,0.466,0.667
+all,3,advanced,17,0.353,0.652,0.794,0.471,0.583,0.853
+all,5,basic,17,0.271,0.77,0.672,0.318,0.647,0.711
+all,5,advanced,17,0.247,0.711,0.824,0.341,0.681,0.868

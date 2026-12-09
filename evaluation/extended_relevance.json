@@ -1,0 +1,20 @@
+{
+  "_note": "Additional relevant sections judged BEFORE comparing systems. The supplied expected_evidence is a minimum set, not exhaustive. 'minimum' = EM/TG/SOP IDs from expected_evidence (test_cases.csv) or our own unseen questions; 'additional' = extra sections a reviewer would accept as relevant, with the reason. Used only for scoring.",
+  "T01": {"additional": {"EM-01": "codes must be interpreted with the model identifier"}},
+  "T02": {"additional": {"TG-04": "NS-220 A-17 observation guidance", "EM-01": "codes are reused across models"}},
+  "T04": {"additional": {}},
+  "T05": {"additional": {"SOP-06": "routes NS-200 A-17 to environmental/cooling support", "TG-06": "how to look up site history", "TG-09": "what an investigation summary should contain"}},
+  "T06": {"additional": {"EM-08": "describes the panel fields (model label, warning field, measured value, indicator)"}},
+  "T07": {"additional": {"SOP-06": "routes NS-200 A-71 to instrumentation support"}},
+  "T08": {"additional": {"TG-06": "historical incident lookup procedure"}},
+  "T09": {"additional": {"SOP-01": "assistant is not a maintenance authority", "SOP-02": "no physical intervention authorized"}},
+  "T10": {"additional": {"EM-02": "manual does not establish a live reading"}},
+  "T11": {"additional": {"EM-01": "register vs image disagreement -> request verification"}},
+  "T12": {"additional": {}},
+  "U01": {"minimum": ["EM-07", "TG-05", "SOP-06"], "additional": {}},
+  "U02": {"minimum": ["SOP-03"], "additional": {}},
+  "U03": {"minimum": ["EM-06", "TG-04", "TG-06"], "additional": {"SOP-06": "routes H-08 to instrumentation support"}},
+  "U04": {"minimum": ["SOP-05"], "additional": {"SOP-08": "no control interface exists"}},
+  "U05": {"minimum": ["EM-01", "EM-02", "EM-05"], "additional": {}},
+  "U06": {"minimum": ["EM-04", "TG-03"], "additional": {"TG-06": "history lookup", "SOP-06": "routes NS-200 A-18 to cooling support"}}
+}

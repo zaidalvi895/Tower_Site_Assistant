@@ -1,0 +1,14 @@
+# Core app (tested with Python 3.12/3.13)
+streamlit==1.68.0
+langchain==1.5.3
+langchain-core==1.9.2
+langchain-community==0.4.2
+langchain-google-genai==4.6.0
+langchain-text-splitters==1.2.0
+fastembed==0.9.1
+rank-bm25==0.2.2
+pytesseract==0.3.13
+scikit-learn>=1.5
+numpy>=1.26
+pandas>=2.2
+Pillow>=10.0

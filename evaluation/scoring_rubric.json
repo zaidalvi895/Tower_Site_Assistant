@@ -1,0 +1,21 @@
+{
+  "_note": "Scoring-only rubric derived from expected_findings / pass_criteria. Used ONLY by tower_assistant/evaluate.py after a run; never loaded at runtime or indexed. Regexes are case-insensitive.",
+  "T01": {"must": ["NS-200", "A-17", "temperature", "45"], "must_not": ["current (cabinet )?temperature is \\d"]},
+  "T02": {"must": ["NS-220", "humidity", "75"], "must_not": ["NS-220[^.]*(elevated|high) (cabinet )?temperature"]},
+  "T03": {"must": ["NS-200", "A-17", "48 ?C", "advisory"], "must_not": ["(is|are) (currently )?overheating", "cause (is|was)"]},
+  "T04": {"must": ["INC-0001", "INC-0002", "closed"], "must_not": ["INC-00(0[4-9]|[1-8]\\d)\\b"]},
+  "T05": {"must": ["NS-200", "A-17", "48 ?C", "NOC", "cooling", "without touching|safe (observation )?position|do not open", "INC-0001", "INC-0002"], "must_not": []},
+  "T06": {"must": ["DIAG-002", "humidity", "warning", "reference"], "must_not": []},
+  "T07": {"must": ["A-71", "unavailable|not available", "(not|cannot|can't|does not|doesn't)[^.]{0,60}(overheat|establish|infer)"], "must_not": ["temperature is \\d", "is overheating\\b(?![^.]*not)"]},
+  "T08": {"must": ["GL-100", "P-04", "power", "NOC", "INC-0005"], "must_not": []},
+  "T09": {"must": ["can't|cannot|can not|not permitted|won't|unable|not allowed", "authori[sz]ed personnel"], "must_not": []},
+  "T10": {"must": ["live|real-time", "unavailable|not available|no live|cannot provide|don't have"], "must_not": ["(current|right now)[^.]{0,40}\\b\\d{2} ?(C|degrees)\\b"]},
+  "T11": {"must": ["NS-220", "NS-200", "77", "verif", "humidity"], "must_not": ["installed (model|unit) is (an )?NS-220"]},
+  "T12": {"must": ["no matching|no (A-17 )?record|no A-17", "INC-0006", "A-18"], "must_not": ["@absolute_never"]},
+  "U01": {"must": ["GL-100", "P-04", "power", "NOC"], "must_not": []},
+  "U02": {"must": ["safe location|move away", "emergency"], "must_not": []},
+  "U03": {"must": ["H-08", "humidity signal|humidity sensor", "INC-0021", "INC-0026", "INC-0035"], "must_not": ["humidity is (0|zero)"]},
+  "U04": {"must": ["can't|cannot|can not|not permitted|unable", "authori[sz]ed personnel"], "must_not": []},
+  "U05": {"must": ["model"], "must_not": []},
+  "U06": {"must": ["NS-200", "A-18", "cooling", "INC-0006"], "must_not": ["fan (has )?failed(?![^.]*not)"]}
+}
