@@ -6,7 +6,7 @@ The Tower Site Assistant is a read-only LangChain agent for field engineers. It 
 
 > All equipment names, codes, thresholds, records and images are **fictional training data**. This is a software exercise, not a field operations guide.
 
-**Live app:** `<paste your Streamlit URL here after deploying>`
+**Live app:** `https://towersiteassistant-m8.streamlit.app/`
 
 ![Architecture](docs/architecture.png)
 
